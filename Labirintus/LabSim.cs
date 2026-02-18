@@ -13,11 +13,11 @@ namespace Labirintus
         {
             this.Adatsorok = new List<string>();
             BeolvasAdatsorok(forras);
-            Lab = new char[SorokSzama,OszlopokSzama];
+            Lab = new char[SorokSzama, OszlopokSzama];
             FeltoltLab();
         }
 
-        public bool KeresesKesz {  get; private set; }
+        public bool KeresesKesz { get; private set; }
         public bool NincsMegoldas { get; private set; }
         public int SorokSzama => Adatsorok.Count;
         public int OszlopokSzama => Adatsorok[0].Length;
@@ -26,7 +26,7 @@ namespace Labirintus
 
         private void BeolvasAdatsorok(string forras)
         {
-            foreach(var sor in File.ReadAllLines(forras))
+            foreach (var sor in File.ReadAllLines(forras))
             {
                 this.Adatsorok.Add(sor);
             }
@@ -34,9 +34,9 @@ namespace Labirintus
 
         private void FeltoltLab()
         {
-            for(int sorIndex = 0; sorIndex < SorokSzama; sorIndex++)
+            for (int sorIndex = 0; sorIndex < SorokSzama; sorIndex++)
             {
-                for(int oszlopIndex = 0; oszlopIndex < OszlopokSzama; oszlopIndex++)
+                for (int oszlopIndex = 0; oszlopIndex < OszlopokSzama; oszlopIndex++)
                 {
                     Lab[sorIndex, oszlopIndex] = Adatsorok[sorIndex][oszlopIndex];
                 }
@@ -64,17 +64,18 @@ namespace Labirintus
             while (!KeresesKesz && !NincsMegoldas)
             {
                 Lab[r, c] = 'O';
-                if (Lab[r,c+1] == ' ') 
+                if (Lab[r, c + 1] == ' ')
                 {
                     c++;
-                }else if (Lab[r+1,c] == ' ')
+                }
+                else if (Lab[r + 1, c] == ' ')
                 {
                     r++;
                 }
                 else
                 {
                     Lab[r, c] = '-';
-                    if (Lab[r,c - 1] == 'O')
+                    if (Lab[r, c - 1] == 'O')
                     {
                         c--;
                     }
@@ -82,18 +83,17 @@ namespace Labirintus
                     {
                         r--;
                     }
-                    KeresesKesz = r == KijaratSorIndex && c == KijaratOszlopIndex;
-                    if (KeresesKesz)
-                    {
-                        Lab[r, c] = 'O';
-                    }
-                    NincsMegoldas = r == 1 && c == 0;
-                    KiirLab();
-                    System.Threading.Thread.Sleep(500);
-                    if (!KeresesKesz && !NincsMegoldas)
-                    {
-                        Console.Clear();
-                    }
+                }
+                KeresesKesz = r == KijaratSorIndex && c == KijaratOszlopIndex;
+                if (KeresesKesz) Lab[r, c] = 'O';
+                NincsMegoldas = r == 1 && c == 0;
+                KiirLab();
+                if (KeresesKesz) Console.WriteLine("Útvonal megtalálva");
+                else if (NincsMegoldas) Console.WriteLine("Nincs megoldás");
+                Thread.Sleep(500);
+                if (!KeresesKesz || !NincsMegoldas)
+                {
+                    Console.Clear();
                 }
             }
         }
